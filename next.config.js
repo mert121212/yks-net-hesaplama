@@ -17,25 +17,9 @@ const nextConfig = {
     compiler: {
         removeConsole: process.env.NODE_ENV === 'production',
     },
-    // 301 Kalıcı Yönlendirmeler: Zayıf doorway sayfaları kaldırılıp ana sayfaya yönlendirilir
+    // 301 Kalıcı Yönlendirmeler
     async redirects() {
-        return [
-            {
-                source: '/tyt-net-hesaplama',
-                destination: '/',
-                permanent: true,
-            },
-            {
-                source: '/ayt-net-hesaplama',
-                destination: '/',
-                permanent: true,
-            },
-            {
-                source: '/yks-puan-hesaplama',
-                destination: '/',
-                permanent: true,
-            },
-        ]
+        return []
     },
     // Bundle analyzer ve optimizasyon için
     webpack: (config, { isServer, dev }) => {
@@ -154,7 +138,7 @@ const nextConfig = {
                     },
                     {
                         key: 'Content-Security-Policy',
-                        value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://www.google-analytics.com https://ssl.google-analytics.com https://pagead2.googlesyndication.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://pagead2.googlesyndication.com;",
+                        value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://pagead2.googlesyndication.com https://vercel.live; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://www.google-analytics.com https://ssl.google-analytics.com https://pagead2.googlesyndication.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://*.vercel-insights.com; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://pagead2.googlesyndication.com https://vercel.live;",
                     },
                     {
                         key: 'Permissions-Policy',

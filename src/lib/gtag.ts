@@ -70,11 +70,11 @@ declare global {
         gtag: (...args: any[]) => void
     }
 }
-// Netlify deployment tracking
+// Vercel deployment tracking
 export const trackDeployment = () => {
     event({
         action: 'site_deployed',
         category: 'Technical',
-        label: 'netlify_deployment',
+        label: 'vercel_deployment',
     })
 }
